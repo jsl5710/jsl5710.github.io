@@ -239,6 +239,9 @@ links:
   - icon: academicons/semantic-scholar
     url: https://www.semanticscholar.org/author/Jason-Samuel-Lucas/2260072705
     label: Semantic Scholar
+  - icon: academicons/arxiv
+    url: https://www.alphaxiv.org/@jason-lucas
+    label: alphaXiv
   - icon: brands/github
     url: https://github.com/jsl5710
     label: GitHub
