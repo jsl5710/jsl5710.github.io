@@ -19,7 +19,7 @@ Language technologies often fail beyond a handful of well-resourced languages, l
 
 **Related Publications:**
 
-- **BLUFF** (2026) — Benchmarking falsehoods/fake news in low-resource languages
+- **BLUFF** (2026): Benchmarking the detection of false and synthetic content across 58 low-resource languages
 - **Beyond Speculation** (2026, IEEE) — LLM-generated texts in multilingual disinformation
 - **MULTITuDE** (2023, EMNLP) — Multilingual machine-generated text detection benchmark
 - **Fighting Fire with Fire (F3)** (2023, EMNLP) — LLMs' dual role in crafting/detecting disinformation

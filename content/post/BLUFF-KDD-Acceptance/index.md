@@ -7,7 +7,7 @@ image:
   preview_only: false
 ---
 
-Excited to share that our paper **BLUFF: Benchmarking in Low-resoUrce Languages for detecting Falsehoods and Fake news** has been accepted at the **32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2026)** in the **Datasets and Benchmarks Track**!
+Excited to share that our paper **BLUFF: Benchmarking the Detection of False and Synthetic Content across 58 Low-Resource Languages** has been accepted at the **32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2026)** in the **Datasets and Benchmarks Track**!
 
 **BLUFF** is the largest multilingual fake news detection benchmark to date, spanning:
 

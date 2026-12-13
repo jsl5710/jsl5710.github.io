@@ -1,5 +1,5 @@
 ---
-title: 'BLUFF: Benchmarking in Low-resoUrce Languages for detecting Falsehoods and Fake news'
+title: 'BLUFF: Benchmarking the Detection of False and Synthetic Content across 58 Low-Resource Languages'
 
 # Authors
 authors:
