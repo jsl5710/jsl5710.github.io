@@ -27,6 +27,10 @@ main:
     url: '/event/'
     weight: 40
 
+  - name: Creative Work
+    url: '/creative/'
+    weight: 45
+
   # Research dropdown — the written statements only
   - name: Research
     weight: 50

@@ -1,0 +1,19 @@
+{{/* Grid of the images in the current page bundle, in file-name order.
+     Alt text comes from each resource's `title` in front matter.
+     Usage: {{< photo-gallery >}} */}}
+{{- $images := (.Page.Resources.ByType "image").ByName -}}
+{{- with $images -}}
+<div class="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4 my-10">
+  {{- range . -}}
+    {{- $thumb := .Fit "900x900 q82" -}}
+    {{- $alt := .Title -}}
+    {{- if eq $alt .Name }}{{ $alt = "" }}{{ end -}}
+    <a href="{{ .RelPermalink }}" target="_blank" rel="noopener"
+       class="group block overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+      <img src="{{ $thumb.RelPermalink }}" alt="{{ $alt }}"
+           width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy"
+           class="w-full h-auto group-hover:scale-[1.02] transition-transform duration-300" />
+    </a>
+  {{- end -}}
+</div>
+{{- end -}}
