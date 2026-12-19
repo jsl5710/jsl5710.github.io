@@ -1,7 +1,7 @@
 {{/* Grid of the images in the current page bundle, in file-name order.
      Alt text comes from each resource's `title` in front matter.
      Usage: {{< photo-gallery >}} */}}
-{{- $images := (.Page.Resources.ByType "image").ByName -}}
+{{- $images := sort (.Page.Resources.ByType "image") "Name" -}}
 {{- with $images -}}
 <div class="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4 my-10">
   {{- range . -}}
