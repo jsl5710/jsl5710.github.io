@@ -14,7 +14,7 @@
     {{ end }}
     {{ if not .Date.IsZero }}
       <p class="mt-5 text-sm opacity-50">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (.Params.date_format | default "January 2, 2006") }}</time>
       </p>
     {{ end }}
   </header>
