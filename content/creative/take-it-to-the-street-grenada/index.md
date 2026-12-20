@@ -1,5 +1,7 @@
 ---
 title: 'Take It To The Street Solo Dance Competition, Grenada: Two-Time Winner'
+date: '2026-01-01'
+date_format: '2006'
 summary: "Winner of the Take It To The Street Solo Dance Competition in Grenada in 2017 and again in 2026."
 location: 'Grenada'
 tags: [Dance, Performance, Grenada, Competition, Award]
