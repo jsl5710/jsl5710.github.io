@@ -12,3 +12,101 @@ conference-paper-bluff:
   file: text-types
   title: Four kinds of text
   caption: Blue lines are machine-made text.
+conference-paper-ao:
+  file: ao
+  title: Ten ways past a detector
+  caption: How often each method made machine text pass as human, averaged over 11 languages. The blue one swaps letters for look-alikes. Pegasus and DIPPER were built for English and sometimes changed the language of the text.
+conference-paper-aor-bench:
+  file: aor-bench
+  title: Harmful until you hear the background
+  class: two
+  caption: The sound waves show what human reviewers said about a sample of the clips. The bars show how often each of 12 audio models refused these harmless requests, averaged over six kinds of scene.
+conference-paper-beemo:
+  file: beemo
+  title: What an editor hides
+  caption: How well the best zero-shot detector, Binoculars, tells each kind of text from human writing (AUROC, in percent). The floor is a coin flip, 50.
+conference-paper-coi:
+  file: coi
+  title: Eight steps in one prompt
+  caption: One prompt walks the model down eight steps. The blue step gives the final summary. Below, its average quality score beside the earlier Chain-of-Density method.
+conference-paper-contamination-resistant:
+  file: contamination
+  title: Readable, not learnable
+  caption: The position in one picture. A benchmark is released in a form a finished model can still use, but that teaches nothing to a model in training. This is an idea, not a measurement.
+conference-paper-f3:
+  file: f3
+  title: Fire against fire
+  caption: One kind of model plays both parts. The figure at the bottom is the accuracy GPT-3.5-turbo reached at spotting fake news with no training examples.
+conference-paper-gamic:
+  file: gamic
+  title: Better examples from the shape
+  caption: Describing a molecule in words. A model does best when its worked examples are picked by matching molecules as graphs, together with their descriptions. Scores are METEOR on the ChEBI-20 set with Mistral. The molecule is a generic one.
+conference-paper-multitude:
+  file: multitude
+  title: English alone does not travel
+  caption: 'Average score (macro F1) for spotting machine text in each language. White dots: detectors trained on English. Blue dots: trained on English, Spanish and Russian.'
+conference-paper-sql2t:
+  file: sql2t
+  title: Read the query as a tree
+  caption: Turning a database query into a plain sentence. The model does best when its worked examples have a query tree of the same shape. Scores are BLEU for GPT-J on CoSQL. The query is an example.
+conference-paper-x-transfer:
+  file: x-transfer
+  title: Lost on arrival
+  caption: Five models trained on US COVID-19 news, then tested on claims from the English-speaking Caribbean. Every one lost ground. Scores are PR AUC, and BiGRU, in blue, ended lowest.
+journal-paper-cybernetic-ann-scale-development:
+  file: cybernetic
+  title: The loop behind a questionnaire
+  caption: 'Two ideas the review follows through the literature: feedback, from cybernetics, and neural networks. The drawing shows the idea, not results.'
+journal-paper-sdg-ai-readiness:
+  file: sdg-readiness
+  title: Fourteen layers of readiness
+  caption: The 14 parts of national AI readiness the study used to predict Sustainable Development Goal scores in 167 countries. The two blue layers were the most consistent predictors.
+journal-paper-speculation:
+  file: speculation
+  title: After ChatGPT
+  caption: Share of fact-checked texts in the MultiClaim collection that two detectors confidently flag as machine-generated. The dashed line is the level of 2019 and earlier. The 2024 column covers part of the year.
+journal-paper-longtail:
+  file: longtail
+  title: Where the pressure lands
+  caption: The four pressures the article examines, pushing on the long tail. The curve is an illustration, not data.
+journal-paper-genai_longtail:
+  file: genai-longtail
+  title: Few people, heavy harm
+  caption: 'The argument in one picture: the smaller and less resourced the group, the harder convincing false content hits it. An illustration, not data.'
+preprint-truth-in-contrast:
+  file: truth-in-contrast
+  title: The gap is the evidence
+  class: two
+  caption: The method scores the same claim as if factual and as if not, and reads the difference. The bars show average calibration error over eight languages. MSP is lower in six of the eight, and the paper notes that Gen-Z is not directly comparable.
+workshop-paper-lost-in-speech:
+  file: lost-in-speech
+  title: What the transcript loses
+  caption: Four models on the Kazakh yes-or-no task, scored (F1) on the original text and on a speech-recognition transcript of it.
+workshop-paper-nordichi-left-out-twice:
+  file: left-out-twice
+  title: Two closed gates
+  caption: 'The title in one picture: a child on the way to everyday life meets a closed gate, then another. The drawing shows the idea, not results.'
+workshop-paper-nordichi-three-blind-spots:
+  file: three-blind-spots
+  title: Three blind spots
+  caption: The three blind spots the paper names. Their size and place are only for the drawing.
+book-chapter-asean-sustainable-development:
+  file: asean
+  title: Do attitudes become action?
+  caption: 'How a meta-analysis works: many studies are combined to ask whether attitudes to sustainable development go with greener behaviour. The drawing shows the method, not results.'
+multilingual-nlp:
+  file: p-multilingual
+  title: Three, eleven, seventy-nine
+  caption: One tile for each language covered by three of the papers in this project.
+ai-robustness:
+  file: p-robustness
+  title: Three ways past a detector
+  caption: 'Each blue line is one way of slipping past a detector, and the paper in this project that tests it: a change of dialect, a disguise (Authorship Obfuscation), or an edit by an expert.'
+nlp-applications:
+  file: p-applications
+  title: Three inputs, plain words
+  caption: Each paper in this project gives a language model something hard to read and asks for a few plain sentences back.
+equity-inclusion:
+  file: p-equity
+  title: Seven thousand languages
+  caption: One dot for each of roughly seven thousand languages. Fewer than twenty, the blue ones, account for the overwhelming majority of digital content.
