@@ -1,0 +1,7 @@
+{{- $img := "" -}}{{- $d := .Destination -}}
+{{- if not (hasPrefix $d "http") -}}{{- $img = (.Page.Resources.ByType "image").GetMatch $d -}}{{- if not $img -}}{{- $img = resources.Get (path.Join "media" $d) -}}{{- end -}}{{- end -}}
+{{- $n := add 1 .Ordinal (partialCached "ms/figcount.html" .Page .Page.RelPermalink) -}}
+<figure class="fig"><p class="fl"><b>FIG_{{ printf "%03d" (int $n) }}</b></p>
+{{- with $img -}}{{- $r := . -}}{{- if not (in "svg gif" .MediaType.SubType) -}}{{- $r = .Fit "1200x1400 webp q85" -}}{{- end -}}<a href="{{ .RelPermalink }}"><img src="{{ $r.RelPermalink }}" alt="{{ $.PlainText }}" {{ if ne .MediaType.SubType "svg" }}width="{{ $r.Width }}" height="{{ $r.Height }}"{{ end }} loading="lazy"></a>
+{{- else -}}<img src="{{ $d | safeURL }}" alt="{{ .PlainText }}" loading="lazy">{{- end -}}
+{{- with (.Title | default .PlainText) -}}<figcaption>{{ . | markdownify }}</figcaption>{{- end -}}</figure>

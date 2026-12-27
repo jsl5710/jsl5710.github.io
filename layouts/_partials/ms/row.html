@@ -1,0 +1,3 @@
+{{/* dict page fmt sub summary */}}
+{{ $p := .page }}
+<li><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format ($p.Params.date_format | default (.fmt | default "Jan 2006")) }}</time><div><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ with .sub }}<small>{{ . | markdownify }}</small>{{ end }}{{ with .summary }}<p>{{ . | markdownify }}</p>{{ end }}{{ if .links }}{{ partial "pub_links.html" $p }}{{ end }}</div></li>

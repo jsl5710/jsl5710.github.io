@@ -7,6 +7,8 @@ tags: [Dance, Performance, Kwanzaa, CAAAS]
 resources:
   - src: featured.jpg
     title: "Jason S. Lucas leaps across the stage in front of the CAAAS Beloved Community logo"
+    params:
+      crop: 1530x1022 center
   - src: kuumba-02.jpg
     title: "Jason S. Lucas dancing with one arm raised before the CAAAS Beloved Community logo"
   - src: kuumba-03.jpg

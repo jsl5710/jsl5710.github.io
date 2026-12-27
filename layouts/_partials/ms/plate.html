@@ -1,0 +1,7 @@
+{{/* A photo as a numbered plate. dict page n summary */}}
+{{ $p := .page }}{{ $sum := .summary }}{{ $n := .n }}
+{{ with $p.Resources.GetMatch "featured.*" }}{{ $s := . }}{{ with .Params.crop }}{{ $s = $s.Crop . }}{{ end }}{{ $t := $s.Fill "900x675 Center webp q82" }}
+<figure class="fig"><p class="fl"><b>FIG_{{ printf "%03d" $n }}</b><span>{{ $p.Date.Format ($p.Params.date_format | default "January 2, 2006") }}</span></p>
+<a href="{{ $p.RelPermalink }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ .Title }}" loading="lazy"></a>
+<figcaption><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ if $sum }}{{ with $p.Params.location }}<br>{{ . }}{{ end }}<br>{{ $p.Params.summary }}{{ end }}</figcaption></figure>
+{{ end }}

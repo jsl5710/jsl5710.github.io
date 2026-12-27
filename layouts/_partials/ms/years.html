@@ -1,0 +1,13 @@
+{{/* Papers by year: one square per publication page. */}}
+{{ $groups := (where site.RegularPages "Section" "publication").GroupByDate "2006" "asc" }}
+{{ $max := 0 }}{{ range $groups }}{{ $max = math.Max $max (len .Pages) }}{{ end }}{{ $max = int $max }}
+{{ $sq := cond (gt $max 16) 14 20 }}{{ $h := mul $max $sq }}{{ $step := div 330 (len $groups) }}{{ $last := sub (len $groups) 1 }}
+<svg viewBox="0 0 360 {{ add $h 50 }}" role="img" aria-label="Papers on this site by year: {{ range $i, $g := $groups }}{{ if $i }}, {{ end }}{{ $g.Key }} {{ len $g.Pages }}{{ end }}">
+{{- range $i, $g := $groups -}}
+  {{- $x := add 20 (mul $i $step) -}}{{- $new := eq $i $last -}}
+  {{- range $k := seq 1 (len $g.Pages) -}}
+    <rect x="{{ $x }}" y="{{ sub (add 24 $h) (mul $k $sq) }}" width="{{ sub $sq 4 }}" height="{{ sub $sq 4 }}" fill="{{ if $new }}var(--acc){{ else }}var(--bg){{ end }}" stroke="{{ if $new }}var(--acc){{ else }}var(--ink){{ end }}"/>
+  {{- end -}}
+  <text class="m" x="{{ add $x 26 }}" y="{{ add $h 18 }}" fill="var(--mut)">{{ len $g.Pages }}</text><text class="m" x="{{ $x }}" y="{{ add $h 42 }}" fill="var(--ink)">{{ $g.Key }}</text>
+{{- end -}}
+</svg>

@@ -1,0 +1,15 @@
+{{/* The index. Counts come from the content itself. */}}
+{{ $a := site.Data.authors.admin }}
+<div class="cols">
+  {{ range site.Data.contents }}
+    <div><h3>{{ .group }}</h3><ul>
+      {{ range .items }}
+        {{ $n := .note | default "" }}
+        {{ with .section }}{{ $n = len (where site.RegularPages "Section" .) }}{{ end }}
+        {{ with .data }}{{ $n = len (index $a .) }}{{ end }}
+        {{ with .album }}{{ $n = len (resources.Match (printf "media/albums/%s/*.*" .)) }}{{ end }}
+        <li><a href="{{ .url | relURL }}"><span>{{ .name }}</span><i></i><b>{{ $n }}</b></a></li>
+      {{ end }}
+    </ul></div>
+  {{ end }}
+</div>

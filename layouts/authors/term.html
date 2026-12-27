@@ -1,0 +1,9 @@
+{{- define "main" -}}
+{{ $d := index site.Data.authors (.Data.Term | urlize) }}
+{{ partial "ms/head.html" (dict "title" (partial "ms/author.html" .) "rail" "People" "railurl" "/authors/" "meta" ($d.role | default "")) }}
+{{ with $d.bio }}<section><h2>About</h2><div class="prose">{{ . | markdownify }}</div></section>{{ end }}
+{{ range slice (slice "publication" "Publications") (slice "event" "Talks and media") (slice "research" "In writing") (slice "service" "Service") (slice "slides" "Slides") }}
+  {{ $label := index . 1 }}
+  {{ with (where $.Pages "Section" (index . 0)).ByDate.Reverse }}<section><h2>{{ $label }}</h2><ul class="rows">{{ range . }}{{ partial "ms/row.html" (dict "page" . "sub" .Params.publication_short) }}{{ end }}</ul></section>{{ end }}
+{{ end }}
+{{- end -}}

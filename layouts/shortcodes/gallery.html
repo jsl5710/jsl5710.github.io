@@ -1,21 +1,4 @@
-{{/* Custom gallery shortcode for HugoBlox kit/modules/blox */}}
-{{/* Usage: {{< gallery album="demo" >}} */}}
-
+{{/* Album grid. Give it an album name; the default is "demo". */}}
 {{ $album := .Get "album" | default "demo" }}
-{{ $images := resources.Match (printf "media/albums/%s/*" $album) }}
-
-{{ if $images }}
-<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 my-8">
-  {{ range $images }}
-    {{ $resized := .Fit "600x600" }}
-    <a href="{{ .RelPermalink }}" class="group block overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300" target="_blank">
-      <img src="{{ $resized.RelPermalink }}"
-           alt=""
-           width="{{ $resized.Width }}"
-           height="{{ $resized.Height }}"
-           loading="lazy"
-           class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
-    </a>
-  {{ end }}
-</div>
-{{ end }}
+{{ with resources.Match (printf "media/albums/%s/*" $album) }}<div class="gal">{{ range $i, $m := . }}{{ $r := .Fill "600x450 Smart webp q80" }}
+<a href="{{ .RelPermalink }}"><b>FIG_{{ printf "%03d" (add 1 $i) }}</b><img src="{{ $r.RelPermalink }}" alt="Gallery picture {{ add 1 $i }}" width="{{ $r.Width }}" height="{{ $r.Height }}" loading="lazy"></a>{{ end }}</div>{{ end }}

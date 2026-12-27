@@ -1,0 +1,10 @@
+<footer class="end">
+  <nav class="toc" aria-label="Contents"><h2>Contents</h2>{{ partialCached "ms/contents.html" . }}</nav>
+  {{ $c := site.Params.hugoblox.copyright.license }}
+  <div class="fine">
+    <p>© {{ now.Format "2006" }} {{ site.Params.hugoblox.identity.name }}. This work is licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0" rel="license noopener">CC BY NC ND 4.0</a>.</p>
+    {{/* Hugo Blox attribution: required by the theme's licence terms, keep it. */}}
+    <p>Made with <a href="https://hugoblox.com?utm_source=site_footer&utm_medium=referral&utm_campaign=poweredby_oss" rel="noopener">Hugo Blox, open source</a>. <a href="https://hugoblox.com/start?utm_source=site_footer&utm_medium=referral&utm_campaign=poweredby_oss" rel="noopener">Build yours</a></p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>

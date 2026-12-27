@@ -1,19 +1,5 @@
-{{/* Grid of the images in the current page bundle, in file-name order.
-     Alt text comes from each resource's `title` in front matter.
-     Usage: {{< photo-gallery >}} */}}
-{{- $images := sort (.Page.Resources.ByType "image") "Name" -}}
-{{- with $images -}}
-<div class="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4 my-10">
-  {{- range . -}}
-    {{- $thumb := .Fit "900x900 q82" -}}
-    {{- $alt := .Title -}}
-    {{- if eq $alt .Name }}{{ $alt = "" }}{{ end -}}
-    <a href="{{ .RelPermalink }}" target="_blank" rel="noopener"
-       class="group block overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-      <img src="{{ $thumb.RelPermalink }}" alt="{{ $alt }}"
-           width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy"
-           class="w-full h-auto group-hover:scale-[1.02] transition-transform duration-300" />
-    </a>
-  {{- end -}}
-</div>
-{{- end -}}
+{{/* The images in this page's folder, in file-name order. Alt text comes from each resource's `title`. */}}
+{{- with sort (.Page.Resources.ByType "image") "Name" -}}<div class="plates">
+{{- range $i, $m := . -}}{{- $t := .Fit "1200x1200 webp q82" -}}{{- $alt := cond (eq .Title .Name) "" .Title -}}
+<figure class="fig"><p class="fl"><b>FIG_{{ printf "%03d" (add 1 $i) }}</b></p><a href="{{ .RelPermalink }}"><img src="{{ $t.RelPermalink }}" alt="{{ $alt }}" width="{{ $t.Width }}" height="{{ $t.Height }}" loading="lazy"></a>{{ with $alt }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- end -}}</div>{{- end -}}

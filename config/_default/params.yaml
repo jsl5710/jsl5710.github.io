@@ -54,7 +54,7 @@ hugoblox:
     align: center
     search: true
     theme_toggle: true
-    theme_picker: true
+    theme_picker: false
     language_switcher: false
     cta:
       enable: false
@@ -158,3 +158,10 @@ hugoblox:
   pro:
     hide_attribution: false
     affiliate_code: ""
+
+# HOME PAGE TEXT (drawn from the bio and the research page)
+home:
+  intro:
+    - "I am a tenure-track assistant professor of Information Science at the University of Colorado Boulder, where I direct the [Secure and Ethical AI Lab](https://sealresearchlab.com)."
+    - "My research advances trustworthy, safe, and equitable AI for the world's languages and communities, with work extending across 70+ languages."
+  research: "The world is multilingual; its digital infrastructure is not. Of the roughly seven thousand languages spoken today, fewer than twenty account for the overwhelming majority of digital content, and English alone accounts for over half."

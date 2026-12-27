@@ -1,0 +1,3 @@
+{{/* Page opening: dict title rail railurl meta summary */}}
+<header class="ph1"><p class="rail">{{ if .railurl }}<a href="{{ .railurl }}">{{ .rail }}</a>{{ else }}{{ .rail }}{{ end }}</p>
+<div><h1>{{ .title }}</h1>{{ with .meta }}<p class="meta">{{ . | safeHTML }}</p>{{ end }}{{ with .summary }}<p class="sum">{{ . | markdownify }}</p>{{ end }}</div></header>

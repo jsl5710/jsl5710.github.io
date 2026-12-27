@@ -1,0 +1,14 @@
+# Line drawings by publication folder name. Each file sits in layouts/_partials/ms/fig/.
+conference-paper-dual-curse-multilingual:
+  file: dual-curse
+  title: The dual curse
+  class: two
+  caption: Each field stands for one hundred model outputs, and a raised tile is a harmful one.
+conference-paper-dia-harm:
+  file: dialect
+  title: Same claim, new grammar
+  caption: The same false claim enters a detector twice, once in standard English and once in a dialect.
+conference-paper-bluff:
+  file: text-types
+  title: Four kinds of text
+  caption: Blue lines are machine-made text.

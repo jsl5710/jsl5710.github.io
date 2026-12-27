@@ -1,247 +1,69 @@
 {{- define "main" -}}
-
-{{/*
-  This override applies to every page with `type: landing`, not just the
-  homepage -- /research/ and /service/ use that type too. Without this guard
-  they rendered the homepage bio instead of their own blocks.
-*/}}
-{{- if not .IsHome -}}
-  {{ partial "landing_blocks.html" . }}
-{{- else -}}
-
+{{- if not .IsHome -}}{{ partial "landing_blocks.html" . }}{{- else -}}
 {{- $a := site.Data.authors.admin -}}
-
-{{/*
-  Bespoke homepage, replacing Hugo Blox's stacked-block landing page.
-
-  The structure is an asymmetric two-column: a sticky identity rail on the
-  left, scrolling content on the right. That is the part that makes it read
-  as a different site rather than a restyled one -- block themes are
-  full-width bands stacked vertically, and no amount of recolouring changes
-  that silhouette.
-
-  Only the homepage is overridden. /publication/, /post/, /event/ and every
-  other section keep the theme's templates, so URLs, citation pages and the
-  publication machinery are untouched.
-*/}}
-
-<div class="mx-auto max-w-6xl px-6 lg:px-8">
-  <div class="grid grid-cols-1 lg:grid-cols-[19rem_1fr] gap-12 lg:gap-16 py-16 lg:py-24">
-
-    {{/* ---------- Identity rail ---------- */}}
-    <aside class="lg:sticky lg:top-28 lg:self-start flex flex-col items-center text-center">
-      {{ with resources.Get "media/avatar.jpg" }}
-        {{/* Center anchor, matching the theme's own biography block. Smart
-             (entropy) cropping picked a different square out of the
-             landscape original and re-framed the portrait. */}}
-        {{ $img := .Fill "440x440 Center webp q85" }}
-        <img
-          src="{{ $img.RelPermalink }}"
-          width="220" height="220"
-          alt="{{ $a.name.display }}"
-          class="h-40 w-40 lg:h-48 lg:w-48 rounded-full object-cover ring-1 ring-black/10 shadow-sm">
-      {{ end }}
-
-      {{/* Split "Jason S. Lucas, Ph.D., MPH, M.Sc." at the first comma so the
-           post-nominals sit on their own line rather than wrapping awkwardly
-           mid-credential. Derived rather than hardcoded, so editing
-           name.display still drives it. */}}
-      {{ $parts := split $a.name.display ", " }}
-      <h1 class="mt-6 text-2xl font-semibold tracking-tight leading-tight">
-        {{ index $parts 0 }}
-      </h1>
-      {{ if gt (len $parts) 1 }}
-        <p class="mt-1 text-sm tracking-wide opacity-70">
-          {{ delimit (after 1 $parts) ", " }}
-        </p>
-      {{ end }}
-
-      {{ with $a.handle }}
-        <p class="mt-2 text-sm opacity-55 font-mono">{{ . }}</p>
-      {{ end }}
-
-      {{/* Linkify SEAL in the role line. Done here rather than in
-           admin.yaml because that field is plain text consumed by other
-           blocks, which would render the markup literally. */}}
-      {{ $role := replace $a.role "(SEAL)" "(<a class=\"underline decoration-1 underline-offset-4 hover:opacity-100\" href=\"https://sealresearchlab.com/\">SEAL</a>)" }}
-      <p class="mt-3 text-sm leading-relaxed opacity-75">{{ $role | safeHTML }}</p>
-
-      {{ with $a.affiliations }}
-        <ul class="mt-4 space-y-1 text-sm">
-          {{ range . }}
-            <li>
-              {{ if .url }}<a href="{{ .url }}" class="underline decoration-1 underline-offset-4 opacity-80 hover:opacity-100">{{ .name }}</a>
-              {{ else }}<span class="opacity-80">{{ .name }}</span>{{ end }}
-            </li>
-          {{ end }}
-        </ul>
-      {{ end }}
-
-      {{ with $a.links }}
-        <ul class="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
-          {{ range . }}
-            <li>
-              <a href="{{ .url }}"
-                 {{ if hasPrefix .url "http" }}target="_blank" rel="noopener noreferrer"{{ end }}
-                 class="underline decoration-1 underline-offset-4 opacity-70 hover:opacity-100 transition-opacity">
-                {{ .label }}
-              </a>
-            </li>
-          {{ end }}
-        </ul>
-      {{ end }}
-
-      <a href="/uploads/jsl_cv.pdf"
-         class="mt-7 inline-flex items-center gap-2 border border-current/25 px-4 py-2 text-sm hover:border-current/60 transition-colors">
-        Curriculum Vitae
-        <span aria-hidden="true">↓</span>
-      </a>
-    </aside>
-
-    {{/* ---------- Content column ---------- */}}
-    <main class="min-w-0">
-
-      {{ with $a.bio }}
-        <section id="about" class="max-w-prose">
-          <div class="prose prose-lg dark:prose-invert max-w-none [&_p]:leading-relaxed">
-            {{ . | markdownify }}
-          </div>
-        </section>
-      {{ end }}
-
-      {{/* Research areas */}}
-      {{ with $a.interests }}
-        <section id="research" class="mt-16">
-          {{ partial "home_rule.html" (dict "title" "Research") }}
-          <ul class="flex flex-wrap gap-2">
-            {{ range . }}
-              <li class="border border-current/15 px-3 py-1 text-sm opacity-80">{{ . }}</li>
-            {{ end }}
-          </ul>
-        </section>
-      {{ end }}
-
-      {{/* Education */}}
-      {{ with $a.education }}
-        <section id="education" class="mt-16">
-          {{ partial "home_rule.html" (dict "title" "Education") }}
-          <ul class="divide-y divide-current/10">
-            {{ range . }}
-              <li class="py-5 first:pt-0 sm:flex sm:gap-6">
-                <p class="sm:w-40 shrink-0 text-sm opacity-50 tabular-nums">{{ .year }}</p>
-                <div class="mt-1 sm:mt-0 min-w-0">
-                  <p class="font-medium leading-snug">{{ .degree }}</p>
-                  <p class="text-sm opacity-60">
-                    {{ if .url }}<a href="{{ .url }}" class="underline decoration-1 underline-offset-4 hover:opacity-100">{{ .institution }}</a>
-                    {{ else }}{{ .institution }}{{ end }}
-                  </p>
-                </div>
-              </li>
-            {{ end }}
-          </ul>
-        </section>
-      {{ end }}
-
-      {{/* Experience — the menu links to #experience, and this page would
-           otherwise have no such anchor. */}}
-      {{ with $a.experience }}
-        <section id="experience" class="mt-16">
-          {{ partial "home_rule.html" (dict "title" "Experience") }}
-          <ul class="divide-y divide-current/10">
-            {{ range . }}
-              <li class="py-5 first:pt-0 sm:flex sm:gap-6">
-                <p class="sm:w-40 shrink-0 text-sm opacity-50 tabular-nums">
-                  {{ with .start }}{{ (time .).Format "Jan 2006" }}{{ end }} –
-                  {{ if .end }}{{ (time .end).Format "Jan 2006" }}{{ else }}present{{ end }}
-                </p>
-                <div class="mt-1 sm:mt-0 min-w-0">
-                  <p class="font-medium leading-snug">{{ .role }}</p>
-                  <p class="text-sm opacity-60">{{ .org }}</p>
-                </div>
-              </li>
-            {{ end }}
-          </ul>
-        </section>
-      {{ end }}
-
-      {{/* Selected publications — featured entries only, newest first */}}
-      {{ $pubs := first 6 (where (where site.RegularPages "Section" "publication") "Params.featured" true).ByDate.Reverse }}
-      {{ with $pubs }}
-        <section id="featured" class="mt-16">
-          {{ partial "home_rule.html" (dict "title" "Selected publications" "href" "/publication/" "more" "All publications") }}
-          <ul class="divide-y divide-current/10">
-            {{ range . }}
-              <li class="py-5 first:pt-0">
-                <a href="{{ .RelPermalink }}" class="group block">
-                  <p class="text-base font-medium leading-snug group-hover:underline decoration-1 underline-offset-4">
-                    {{ .Title }}
-                  </p>
-                  <p class="mt-1 text-sm opacity-60">
-                    {{ with .Params.publication_short }}{{ . }}{{ else }}{{ .Params.publication | markdownify | plainify | truncate 90 }}{{ end }}
-                    · {{ .Date.Format "2006" }}
-                  </p>
-                </a>
-              </li>
-            {{ end }}
-          </ul>
-        </section>
-      {{ end }}
-
-      {{/* Recent news */}}
-      {{ $posts := first 5 (where site.RegularPages "Section" "post").ByDate.Reverse }}
-      {{ with $posts }}
-        <section id="posts" class="mt-16">
-          {{ partial "home_rule.html" (dict "title" "Recent" "href" "/post/" "more" "All news") }}
-          <ul class="divide-y divide-current/10">
-            {{ range . }}
-              <li class="py-5 first:pt-0 flex gap-5">
-                <time datetime="{{ .Date.Format "2006-01-02" }}" class="w-24 shrink-0 text-sm opacity-50 tabular-nums">
-                  {{ .Date.Format "Jan 2006" }}
-                </time>
-                <a href="{{ .RelPermalink }}" class="text-base leading-snug hover:underline decoration-1 underline-offset-4">
-                  {{ .Title }}
-                </a>
-              </li>
-            {{ end }}
-          </ul>
-        </section>
-      {{ end }}
-
-      {{/* Talks */}}
-      {{ $talks := first 4 (where site.RegularPages "Section" "event").ByDate.Reverse }}
-      {{ with $talks }}
-        <section id="talks" class="mt-16">
-          {{ partial "home_rule.html" (dict "title" "Talks" "href" "/event/" "more" "All talks") }}
-          <ul class="divide-y divide-current/10">
-            {{ range . }}
-              <li class="py-5 first:pt-0 flex gap-5">
-                <time datetime="{{ .Date.Format "2006-01-02" }}" class="w-24 shrink-0 text-sm opacity-50 tabular-nums">
-                  {{ .Date.Format "Jan 2006" }}
-                </time>
-                <a href="{{ .RelPermalink }}" class="text-base leading-snug hover:underline decoration-1 underline-offset-4">
-                  {{ .Title }}
-                </a>
-              </li>
-            {{ end }}
-          </ul>
-        </section>
-      {{ end }}
-
-      <section id="contact" class="mt-16">
-        {{ partial "home_rule.html" (dict "title" "Contact") }}
-        <p class="max-w-prose leading-relaxed opacity-80">
-          I am recruiting PhD students and postdoctoral researchers for the
-          Secure and Ethical AI Lab. If you care about AI that works safely and
-          fairly for every language user, I would like to hear from you.
-        </p>
-        <p class="mt-4">
-          <a href="mailto:jason.lucas@colorado.edu"
-             class="underline decoration-1 underline-offset-4">jason.lucas@colorado.edu</a>
-        </p>
-      </section>
-
-    </main>
+{{- $pub := where site.RegularPages "Section" "publication" -}}
+{{- $links := dict -}}{{- range $a.links -}}{{- $links = merge $links (dict .label .url) -}}{{- end -}}
+<div class="hero">
+  <div class="intro">
+    {{ $parts := split $a.name.display ", " }}
+    <h1>{{ index $parts 0 }}</h1><p class="cr">{{ delimit (after 1 $parts) ", " }}</p>
+    {{ range site.Params.home.intro }}<p>{{ . | markdownify }}</p>{{ end }}
   </div>
+  {{ $fig := slice }}
+  {{ partial "ms/fig.html" (dict "n" 1 "title" "The dual curse" "class" "two" "body" (partial "ms/fig/dual-curse.html" .) "caption" "Each field stands for one hundred model outputs, and a raised tile is a harmful one. The share rises from 1% in English to 35% in low-resource languages. From [Breaking the Dual Curse](/publication/conference-paper-dual-curse-multilingual/), ICML 2026.") }}
 </div>
+
+<section id="contents" class="toc"><h2>Contents</h2>{{ partialCached "ms/contents.html" . }}</section>
+
+<section id="about"><h2>About</h2><div class="ab">
+  <div class="prose">{{ $a.bio | markdownify }}</div>
+  {{ with resources.Get "media/avatar.jpg" }}{{ $i := .Fill "450x533 Center webp q85" }}<img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="Portrait of {{ index $parts 0 }}">{{ end }}
+</div></section>
+
+<section id="research"><h2>Research</h2><div>
+  <p class="lead">{{ site.Params.home.research }}</p>
+  <div class="pair">
+    {{ partial "ms/fig.html" (dict "n" 2 "title" "Same claim, new grammar" "body" (partial "ms/fig/dialect.html" .) "caption" "A detector can catch a false claim in standard English and miss it once the grammar changes. From [DIA-HARM](/publication/conference-paper-dia-harm/), ACL 2026, winner of the Social Impact Paper Award.") }}
+    {{ partial "ms/fig.html" (dict "n" 3 "title" "Four kinds of text" "body" (partial "ms/fig/text-types.html" .) "caption" "Blue lines are machine-made text. [BLUFF](/publication/conference-paper-bluff/), KDD 2026, holds more than 202,000 samples of these four kinds in 79 languages. Detectors score up to 25.3% lower (F1) in low-resource languages than in high-resource ones.") }}
+  </div>
+  <ul class="proj">{{ range (where site.RegularPages "Section" "project").ByDate.Reverse }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Params.summary }}</p></li>{{ end }}</ul>
+  <h3 class="sub">Topics</h3><p class="topics">{{ delimit $a.interests ", " }}</p>
+  <p class="more"><a href="/research/">Research overview</a><a href="/project/">All projects</a></p>
+</div></section>
+
+<section id="featured"><h2>Publications</h2><div>
+  <div class="pf"><ul class="rows">
+    {{ range first 6 (where $pub "Params.featured" true).ByDate.Reverse }}{{ partial "ms/row.html" (dict "page" . "fmt" "2006" "sub" (.Params.publication_short | replaceRE "^In " "")) }}{{ end }}
+  </ul>{{ partial "ms/fig.html" (dict "n" 4 "title" "Papers by year" "body" (partial "ms/years.html" .) "caption" "One square is one paper listed on this site, preprints and workshop papers included.") }}</div>
+  <p class="more"><a href="/publication/">All {{ len $pub }} publications</a></p>
+</div></section>
+
+{{ $posts := where site.RegularPages "Section" "post" }}
+<section id="posts"><h2>News</h2><div><ul class="rows">{{ range first 5 $posts.ByDate.Reverse }}{{ partial "ms/row.html" (dict "page" .) }}{{ end }}</ul>
+  <p class="more"><a href="/post/">All {{ len $posts }} news posts</a></p></div></section>
+
+{{ $talks := where site.RegularPages "Section" "event" }}
+<section id="talks"><h2>Talks and media</h2><div><ul class="rows">{{ range first 4 $talks.ByDate.Reverse }}{{ partial "ms/row.html" (dict "page" . "sub" .Params.location) }}{{ end }}</ul>
+  <p class="more"><a href="/event/">All {{ len $talks }} talks and media</a></p></div></section>
+
+<section id="creative"><h2>Creative work</h2><div>
+  <div class="ph">{{ range $i, $p := (where site.RegularPages "Section" "creative").ByDate.Reverse }}{{ partial "ms/plate.html" (dict "page" $p "n" (add 5 $i)) }}{{ end }}</div>
+  <p class="more"><a href="/creative/">All creative work</a></p></div></section>
+
+<section id="experience"><h2>Experience</h2><div><ul class="rows">{{ range $a.experience }}
+  <li><time>{{ with .start }}{{ (time .).Format "Jan 2006" }}{{ end }} to {{ with .end }}{{ (time .).Format "Jan 2006" }}{{ else }}now{{ end }}</time><div>{{ .role }}<small>{{ .org }}</small></div></li>{{ end }}</ul></div></section>
+
+<section id="education"><h2>Education</h2><div><ul class="rows">{{ range $a.education }}
+  <li><time>{{ .year }}</time><div>{{ .degree }}<small>{{ if .url }}<a href="{{ .url }}">{{ .institution }}</a>{{ else }}{{ .institution }}{{ end }}</small></div></li>{{ end }}</ul></div></section>
+
+{{ $serv := where site.RegularPages "Section" "service" }}
+<section id="service"><h2>Service</h2><div><ul class="rows">{{ range first 4 $serv.ByDate.Reverse }}{{ partial "ms/row.html" (dict "page" . "fmt" "2006") }}{{ end }}</ul>
+  <p class="more"><a href="/service/">All {{ len $serv }} service roles</a></p></div></section>
+
+<section id="contact"><h2>Contact</h2><div>
+  <p>I am recruiting PhD students and postdoctoral researchers for the Secure and Ethical AI Lab. If you care about AI that works safely and fairly for every language user, I would like to hear from you.</p>
+  <p class="mail"><a href="mailto:jason.lucas@colorado.edu">jason.lucas@colorado.edu</a></p>
+  <p class="more">{{ range $a.links }}{{ if hasPrefix .url "http" }}<a href="{{ .url }}" rel="me noopener">{{ replace .label "Follow me on " "" }}</a>{{ end }}{{ end }}</p>
+</div></section>
 {{- end -}}
 {{- end -}}

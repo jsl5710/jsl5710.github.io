@@ -1,0 +1,5 @@
+{{- /* How many numbered figures a page shows before its body text. */ -}}
+{{- $n := 0 -}}{{- if .File -}}{{- if index site.Data.figures (lower .File.ContentBaseName) -}}{{- $n = 1 -}}{{- end -}}{{- end -}}
+{{- $only := false -}}{{- with .Params.image -}}{{- if reflect.IsMap . -}}{{- $only = .preview_only -}}{{- end -}}{{- end -}}
+{{- if and (ne .Section "creative") (not $only) (.Resources.GetMatch "*featured*") -}}{{- $n = add $n 1 -}}{{- end -}}
+{{- return $n -}}

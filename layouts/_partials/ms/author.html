@@ -1,0 +1,1 @@
+{{- $s := .Data.Term | urlize -}}{{- with index site.Data.authors $s -}}{{ index (split .name.display ", ") 0 }}{{- else -}}{{ .Title }}{{- end -}}

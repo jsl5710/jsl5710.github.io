@@ -1,0 +1,22 @@
+# The contents page: home page index and footer. `section` counts that section's pages.
+- group: The work
+  items:
+    - {name: Publications, url: /publication/, section: publication}
+    - {name: Projects, url: /project/, section: project}
+    - {name: Talks and media, url: /event/, section: event}
+    - {name: Creative work, url: /creative/, section: creative}
+    - {name: News, url: /post/, section: post}
+- group: In writing
+  items:
+    - {name: Research overview, url: /research/}
+    - {name: Research statement, url: /research/research-statement/}
+    - {name: Teaching statement, url: /research/teaching-statement/}
+    - {name: Mentorship statement, url: /research/mentorship-statement/}
+- group: The person
+  items:
+    - {name: Experience, url: "/#experience", data: experience}
+    - {name: Education, url: "/#education", data: education}
+    - {name: Service, url: /service/, section: service}
+    - {name: Gallery, url: /gallery/, album: demo}
+    - {name: Curriculum vitae, url: /uploads/jsl_cv.pdf, note: PDF}
+    - {name: Contact, url: "/#contact"}
