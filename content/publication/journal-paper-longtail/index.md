@@ -79,11 +79,5 @@ slides: ""
 ---
 
 {{% callout note %}}
-Click the _Cite_ button above to demo the feature to enable visitors to import publication metadata into their reference management software.
-{{% /callout %}}
-
-{{% callout note %}}
 This work provides a comprehensive analysis of Generative AI's impact on disinformation in critical contexts where traditional mitigation strategies may be insufficient.
 {{% /callout %}}
-
-Add the publication's **full text** or **supplementary notes** here. You can use rich formatting such as including [code, math, and images](https://docs.hugoblox.com/content/writing-markdown-latex/).

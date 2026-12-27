@@ -19,7 +19,7 @@ authors:
 #   - 'Equal contribution'
 
 date: '2026-01-01T00:00:00Z'
-doi: '10.1109/TIFS.2025.3569189'
+doi: '10.1109/MC.2025.3592765'
 
 # Schedule page publish date (NOT publication's date).
 # publishDate: '2017-01-01T00:00:00Z'
@@ -81,15 +81,9 @@ slides: ""
 ---
 
 {{% callout note %}}
-Click the _Cite_ button above to demo the feature to enable visitors to import publication metadata into their reference management software.
-{{% /callout %}}
-
-{{% callout note %}}
 This work provides the first comprehensive empirical analysis of LLM-generated content in multilingual disinformation campaigns, offering crucial insights for developing cross-linguistic detection strategies.
 {{% /callout %}}
 
 {{% callout warning %}}
 **Status**: This article has been accepted for publication in IEEE (2025). Full publication details including DOI and page numbers will be updated upon final publication.
 {{% /callout %}}
-
-Add the publication's **full text** or **supplementary notes** here. You can use rich formatting such as including [code, math, and images](https://docs.hugoblox.com/content/writing-markdown-latex/).
