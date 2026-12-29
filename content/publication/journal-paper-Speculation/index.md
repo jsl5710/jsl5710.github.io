@@ -30,8 +30,8 @@ doi: '10.1109/MC.2025.3592765'
 publication_types: ['article-journal'] # for journal article use ["article-journal"] and for preprint: ["article"]
 
 # Publication name and optional abbreviated publication name.
-publication: In *IEEE* (Accepted)
-publication_short: In *IEEE* (Accepted)
+publication: In *Computer* (IEEE), 59(2), 93-100
+publication_short: In *Computer* (IEEE), 59(2), 93-100
 
 abstract: "Large Language Models (LLMs) have demonstrated unprecedented capabilities in generating human-like text, raising significant concerns about their potential misuse in creating disinformation campaigns across multiple languages. This study moves beyond speculation to provide empirical measurements of the growing presence of LLM-generated texts in multilingual disinformation ecosystems. We analyze the proliferation of AI-generated content across diverse linguistic contexts, examining how different languages and cultural contexts influence the detection and spread of LLM-generated disinformation. Our findings reveal concerning trends in the sophistication and scale of AI-generated multilingual disinformation, highlighting the urgent need for robust detection mechanisms and cross-linguistic approaches to combat this emerging threat."
 
@@ -85,5 +85,5 @@ This work provides the first comprehensive empirical analysis of LLM-generated c
 {{% /callout %}}
 
 {{% callout warning %}}
-**Status**: This article has been accepted for publication in IEEE (2025). Full publication details including DOI and page numbers will be updated upon final publication.
+**Status**: Published in *Computer* (IEEE), volume 59, issue 2, February 2026, pages 93-100. DOI: [10.1109/MC.2025.3592765](https://doi.org/10.1109/MC.2025.3592765).
 {{% /callout %}}

@@ -169,7 +169,7 @@
 
   <title>{{$title}}</title>
 
-  {{ $js := resources.Get "js/manual.js" | minify | fingerprint "sha256" }}
+  {{ $js := slice (resources.Get "js/manual.js") (resources.Get "js/figures.js") | resources.Concat "js/site.js" | minify | fingerprint "sha256" }}
   <script defer src="{{ $js.RelPermalink }}"></script>
 
   {{/* EXTENSIBILITY HOOK: HEAD-END */}}

@@ -1,2 +1,2 @@
 {{/* dict n title body caption class */}}
-<figure class="fig {{ .class }}"><p class="fl"><b>FIG_{{ printf "%03d" (int .n) }}</b><span>{{ .title }}</span></p><div class="dr">{{ .body | safeHTML }}</div>{{ with .caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>
+<figure class="fig {{ .class }}"><p class="fl"><b>FIG_{{ printf "%03d" (int .n) }}</b><span>{{ .title }}</span></p><div class="dr">{{ .body | safeHTML }}</div>{{ with .caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}{{ if in (string .body) "data-a=" }}<button class="play" type="button" hidden>Play again</button>{{ end }}</figure>

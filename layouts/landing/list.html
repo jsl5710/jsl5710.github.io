@@ -9,22 +9,24 @@
     <h1>{{ index $parts 0 }}</h1><p class="cr">{{ delimit (after 1 $parts) ", " }}</p>
     {{ range site.Params.home.intro }}<p>{{ . | markdownify }}</p>{{ end }}
   </div>
-  {{ $fig := slice }}
-  {{ partial "ms/fig.html" (dict "n" 1 "title" "The dual curse" "class" "two" "body" (partial "ms/fig/dual-curse.html" .) "caption" "Each field stands for one hundred model outputs, and a raised tile is a harmful one. The share rises from 1% in English to 35% in low-resource languages. From [Breaking the Dual Curse](/publication/conference-paper-dual-curse-multilingual/), ICML 2026.") }}
+  {{ $alt := printf "Black and white portrait of %s, smiling, in a light jacket over a dark polo shirt. To the right of a blue rule, the same photograph is drawn as horizontal lines." (index $parts 0) }}
+  <figure class="fig portrait"><p class="fl"><b>FIG_001</b><span>{{ site.Params.home.portrait.title }}</span></p>
+    {{ range slice "light" "dark" }}{{ $w := resources.Get (printf "media/portrait/portrait-wide-%s.webp" .) }}{{ $t := resources.Get (printf "media/portrait/portrait-tall-%s.webp" .) }}<picture class="on-{{ . }}"><source media="(min-width:760px)" srcset="{{ $w.RelPermalink }}" width="{{ $w.Width }}" height="{{ $w.Height }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ $alt }}" loading="lazy"></picture>{{ end }}
+    <figcaption>{{ site.Params.home.portrait.caption | markdownify }}</figcaption></figure>
 </div>
 
 <section id="contents" class="toc"><h2>Contents</h2>{{ partialCached "ms/contents.html" . }}</section>
 
-<section id="about"><h2>About</h2><div class="ab">
+<section id="about"><h2>About</h2><div>
   <div class="prose">{{ $a.bio | markdownify }}</div>
-  {{ with resources.Get "media/avatar.jpg" }}{{ $i := .Fill "450x533 Center webp q85" }}<img src="{{ $i.RelPermalink }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="Portrait of {{ index $parts 0 }}">{{ end }}
 </div></section>
 
 <section id="research"><h2>Research</h2><div>
   <p class="lead">{{ site.Params.home.research }}</p>
+  <div class="lead-fig">{{ partial "ms/fig.html" (dict "n" 2 "title" "The dual curse" "class" "two" "body" (partial "ms/fig/dual-curse.html" .) "caption" "Each field stands for one hundred model outputs, and a raised tile is a harmful one. The share rises from 1% in English to 35% in low-resource languages. From [Breaking the Dual Curse](/publication/conference-paper-dual-curse-multilingual/), ICML 2026.") }}</div>
   <div class="pair">
-    {{ partial "ms/fig.html" (dict "n" 2 "title" "Same claim, new grammar" "body" (partial "ms/fig/dialect.html" .) "caption" "A detector can catch a false claim in standard English and miss it once the grammar changes. From [DIA-HARM](/publication/conference-paper-dia-harm/), ACL 2026, winner of the Social Impact Paper Award.") }}
-    {{ partial "ms/fig.html" (dict "n" 3 "title" "Four kinds of text" "body" (partial "ms/fig/text-types.html" .) "caption" "Blue lines are machine-made text. [BLUFF](/publication/conference-paper-bluff/), KDD 2026, holds more than 202,000 samples of these four kinds in 79 languages. Detectors score up to 25.3% lower (F1) in low-resource languages than in high-resource ones.") }}
+    {{ partial "ms/fig.html" (dict "n" 3 "title" "Same claim, new grammar" "body" (partial "ms/fig/dialect.html" .) "caption" "A detector can catch a false claim in standard English and miss it once the grammar changes. From [DIA-HARM](/publication/conference-paper-dia-harm/), ACL 2026, winner of the Social Impact Paper Award.") }}
+    {{ partial "ms/fig.html" (dict "n" 4 "title" "Four kinds of text" "body" (partial "ms/fig/text-types.html" .) "caption" "Blue lines are machine-made text. [BLUFF](/publication/conference-paper-bluff/), KDD 2026, holds more than 202,000 samples of these four kinds in 79 languages. Detectors score up to 25.3% lower (F1) in low-resource languages than in high-resource ones.") }}
   </div>
   <ul class="proj">{{ range (where site.RegularPages "Section" "project").ByDate.Reverse }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Params.summary }}</p></li>{{ end }}</ul>
   <h3 class="sub">Topics</h3><p class="topics">{{ delimit $a.interests ", " }}</p>
@@ -34,7 +36,7 @@
 <section id="featured"><h2>Publications</h2><div>
   <div class="pf"><ul class="rows">
     {{ range first 6 (where $pub "Params.featured" true).ByDate.Reverse }}{{ partial "ms/row.html" (dict "page" . "fmt" "2006" "sub" (.Params.publication_short | replaceRE "^In " "")) }}{{ end }}
-  </ul>{{ partial "ms/fig.html" (dict "n" 4 "title" "Papers by year" "body" (partial "ms/years.html" .) "caption" "One square is one paper listed on this site, preprints and workshop papers included.") }}</div>
+  </ul>{{ partial "ms/fig.html" (dict "n" 5 "title" "Papers by year" "body" (partial "ms/years.html" .) "caption" "One square is one paper listed on this site, preprints and workshop papers included.") }}</div>
   <p class="more"><a href="/publication/">All {{ len $pub }} publications</a></p>
 </div></section>
 
@@ -47,7 +49,7 @@
   <p class="more"><a href="/event/">All {{ len $talks }} talks and media</a></p></div></section>
 
 <section id="creative"><h2>Creative work</h2><div>
-  <div class="ph">{{ range $i, $p := (where site.RegularPages "Section" "creative").ByDate.Reverse }}{{ partial "ms/plate.html" (dict "page" $p "n" (add 5 $i)) }}{{ end }}</div>
+  <div class="ph">{{ range $i, $p := (where site.RegularPages "Section" "creative").ByDate.Reverse }}{{ partial "ms/plate.html" (dict "page" $p "n" (add 6 $i)) }}{{ end }}</div>
   <p class="more"><a href="/creative/">All creative work</a></p></div></section>
 
 <section id="experience"><h2>Experience</h2><div><ul class="rows">{{ range $a.experience }}

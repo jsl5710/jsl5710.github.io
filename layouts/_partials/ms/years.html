@@ -6,7 +6,7 @@
 {{- range $i, $g := $groups -}}
   {{- $x := add 20 (mul $i $step) -}}{{- $new := eq $i $last -}}
   {{- range $k := seq 1 (len $g.Pages) -}}
-    <rect x="{{ $x }}" y="{{ sub (add 24 $h) (mul $k $sq) }}" width="{{ sub $sq 4 }}" height="{{ sub $sq 4 }}" fill="{{ if $new }}var(--acc){{ else }}var(--bg){{ end }}" stroke="{{ if $new }}var(--acc){{ else }}var(--ink){{ end }}"/>
+    <rect data-a="r {{ printf "%.2f" (add 0.2 (mul $i 0.35) (mul $k 0.08)) }} 0.35 0 -12" x="{{ $x }}" y="{{ sub (add 24 $h) (mul $k $sq) }}" width="{{ sub $sq 4 }}" height="{{ sub $sq 4 }}" fill="{{ if $new }}var(--acc){{ else }}var(--bg){{ end }}" stroke="{{ if $new }}var(--acc){{ else }}var(--ink){{ end }}"/>
   {{- end -}}
   <text class="m" x="{{ add $x 26 }}" y="{{ add $h 18 }}" fill="var(--mut)">{{ len $g.Pages }}</text><text class="m" x="{{ $x }}" y="{{ add $h 42 }}" fill="var(--ink)">{{ $g.Key }}</text>
 {{- end -}}

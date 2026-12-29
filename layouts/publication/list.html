@@ -10,7 +10,7 @@
   (dict "label" "Journal articles" "items" (where $pages "Params.publication_types" "intersect" (slice "article-journal")))
   (dict "label" "Workshop papers" "items" $ws)
   (dict "label" "Book chapters" "items" (where $pages "Params.publication_types" "intersect" (slice "chapter")))
-  (dict "label" "Preprints" "items" (where $pages "Params.publication_types" "intersect" (slice "article")))
+  (dict "label" "Preprints" "items" (where $pages "Params.publication_types" "intersect" (slice "article" "manuscript")))
   (dict "label" "Theses" "items" (where $pages "Params.publication_types" "intersect" (slice "thesis"))) -}}
 {{ partial "ms/head.html" (dict "title" .Title "rail" "Contents" "railurl" "/#contents" "meta" (printf "%d publications" (len $pages))) }}
 {{ range $groups }}{{ if .items }}

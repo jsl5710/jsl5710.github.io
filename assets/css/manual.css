@@ -22,16 +22,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button
 .cr{color:var(--mut);margin:8px 0 22px}
 .intro p+p{margin-top:14px}.intro{margin-bottom:44px;font-size:21px}.intro .cr{margin:8px 0 22px}
 .fl{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);padding-top:8px}.fl b{font-weight:400;color:var(--acc)}
+.play{display:block;font:13px/1.5 'Departure Mono',ui-monospace,Menlo,monospace;color:var(--acc);background:none;border:0;padding:12px 16px 12px 0;margin:-2px 0 -12px;cursor:pointer}.play:hover{text-decoration:underline;text-underline-offset:3px}.play[hidden]{visibility:hidden}
 .dr{padding:20px 0 14px}.dr svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
 figcaption{font-size:17px;line-height:1.4;color:var(--mut)}figcaption a{color:var(--ink)}
 .two svg+svg{margin-top:12px}
+.portrait img{display:block;width:100%;height:auto;margin:12px 0 10px}.on-dark{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .on-dark{display:block}:root:not([data-theme=light]) .on-light{display:none}}
+:root[data-theme=dark] .on-dark{display:block}:root[data-theme=dark] .on-light{display:none}
+.lead-fig{margin-bottom:48px}
 section{border-top:1px solid var(--line);padding:20px 0 60px}
 h2{margin-bottom:22px;color:var(--acc)}
 .lead{font-size:24px;line-height:1.32;margin-bottom:44px;max-width:34em}
 .toc{border-color:var(--ink)}.toc h3{color:var(--mut);margin-bottom:6px}.cols>div+div{margin-top:28px}
 .toc li a{display:grid;grid-template-columns:auto minmax(12px,1fr) auto;align-items:baseline;column-gap:8px;padding:9px 0;text-decoration:none;font-size:21px;line-height:1.2}
 .toc span{white-space:nowrap}.toc i{display:block;border-bottom:2px dotted var(--line2)}.toc b{font-weight:400;color:var(--acc)}
-.ab p+p{margin-top:14px}.ab img{width:190px;height:auto;margin-top:26px;display:block}
 .pair figure+figure{margin-top:48px}
 .proj{margin-top:48px}.proj li{border-top:1px solid var(--line);padding:14px 0}.proj p{color:var(--mut);font-size:17px;line-height:1.4;margin-top:3px}
 .rows>li{border-top:1px solid var(--line);padding:12px 0}.rows>li:first-child{border-top:0;padding-top:0}
@@ -46,7 +50,7 @@ footer.end{border-top:1px solid var(--ink);padding-top:20px;padding-bottom:40px}
 
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--bg);z-index:9}
 svg text{font-family:'Departure Mono',ui-monospace,Menlo,monospace}svg text.m{font-size:12px}
-.ab .prose{max-width:36em}.sub{color:var(--mut);margin:36px 0 6px}.topics{color:var(--mut)}
+.sub{color:var(--mut);margin:36px 0 6px}.topics{color:var(--mut)}
 /* inner pages */
 .ph1{border-top:1px solid var(--ink);padding:20px 0 36px;margin-top:14px}.rail{margin-bottom:22px}.rail a{color:var(--acc)}
 .ph1 h1{font-size:33px;line-height:1.12;text-wrap:balance;max-width:24em;overflow-wrap:anywhere}.meta{color:var(--mut);margin-top:12px}.sum{font-size:21px;line-height:1.4;margin-top:14px;max-width:34em}
@@ -75,7 +79,6 @@ body{font-size:20px}main,header.top,footer.end{padding-left:32px;padding-right:3
 .two .dr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:44px 0 30px}.two svg+svg{margin-top:0}
 section,.ph1,footer .toc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:32px}section{padding-bottom:64px}article section{padding-bottom:32px}.ph1{padding-bottom:52px}.ph1 h1{font-size:42px;line-height:1.08}h2:empty{display:block}.rail{margin:0}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.terms{columns:3}.pn{padding-left:182px}header.top nav a,header.top nav button{margin-left:24px}.prose .fig,.prose .plates{max-width:none}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}.cols>div+div{margin:0}
-.ab{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:40px}.ab img{margin:6px 0 0;align-self:start}
 .pair,.ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}.pair figure+figure,.ph figure+figure{margin-top:0}
 .ph img{aspect-ratio:4/3;object-fit:cover}
 .proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
