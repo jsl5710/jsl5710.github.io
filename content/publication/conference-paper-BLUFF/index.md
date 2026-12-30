@@ -35,7 +35,7 @@ featured: true
 
 url_pdf: 'https://arxiv.org/pdf/2603.00634'
 url_code: 'https://github.com/jsl5710/BLUFF'
-url_dataset: 'https://huggingface.co/datasets/jsl5710/BLUFF'
+url_dataset: 'https://huggingface.co/datasets/sealresearchlab/BLUFF'
 url_poster: ''
 url_project: 'https://jsl5710.github.io/BLUFF'
 url_slides: ''
@@ -68,4 +68,4 @@ Resources:
 - [arXiv Paper](https://arxiv.org/abs/2603.00634)
 - [Project Page](https://jsl5710.github.io/BLUFF)
 - [GitHub Repository](https://github.com/jsl5710/BLUFF)
-- [HuggingFace Dataset](https://huggingface.co/datasets/jsl5710/BLUFF)
+- [HuggingFace Dataset](https://huggingface.co/datasets/sealresearchlab/BLUFF)

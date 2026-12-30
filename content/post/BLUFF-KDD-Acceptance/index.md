@@ -25,7 +25,7 @@ Resources:
 - [arXiv Paper](https://arxiv.org/abs/2603.00634)
 - [Project Page](https://jsl5710.github.io/BLUFF)
 - [GitHub Repository](https://github.com/jsl5710/BLUFF)
-- [HuggingFace Dataset](https://huggingface.co/datasets/jsl5710/BLUFF)
+- [HuggingFace Dataset](https://huggingface.co/datasets/sealresearchlab/BLUFF)
 - [Earlier Slator coverage](https://slator.com/ai-detection-across-languages/)
 
 See you in **Toronto for KDD 2026**! 🍁
