@@ -28,4 +28,4 @@ Resources:
 - [HuggingFace Dataset](https://huggingface.co/datasets/sealresearchlab/BLUFF)
 - [Earlier Slator coverage](https://slator.com/ai-detection-across-languages/)
 
-See you in **Toronto for KDD 2026**! 🍁
+See you in **Jeju, Korea, for KDD 2026**!
