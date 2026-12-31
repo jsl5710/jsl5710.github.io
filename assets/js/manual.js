@@ -10,6 +10,10 @@
   });
   label();
 
+  // Marks the page as moved, so the header that stays in view gets its line.
+  const moved = () => root.classList.toggle('moved', scrollY > 8);
+  addEventListener('scroll', moved, { passive: true }); moved();
+
   const box = document.getElementById('search'), q = document.getElementById('q'), out = document.getElementById('q-out'), note = document.getElementById('q-note');
   let engine, turn = 0;
   const find = window.msSearch || (async (text) => {

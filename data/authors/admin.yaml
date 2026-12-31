@@ -28,6 +28,14 @@ affiliations:
   - name: CU Boulder · Information Science · CMDI
     url: https://www.colorado.edu/cmdi/
 
+# Shown on the home page above the topics. The lab site shows the same five.
+domains:
+  - Human Language Technology
+  - AI Safety and Cybersecurity Informatics
+  - Social Informatics and Sociolinguistics
+  - Fairness and Ethics
+  - Health Informatics
+
 interests:
   - Multilingual NLP & Low-Resource AI
   - Trustworthy AI & Information Integrity

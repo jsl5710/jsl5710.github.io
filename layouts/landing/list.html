@@ -29,6 +29,7 @@
     {{ partial "ms/fig.html" (dict "n" 4 "title" "Four kinds of text" "body" (partial "ms/fig/text-types.html" .) "caption" "Blue lines are machine-made text. [BLUFF](/publication/conference-paper-bluff/), KDD 2026, holds more than 202,000 samples of these four kinds in 79 languages. Detectors score up to 25.3% lower (F1) in low-resource languages than in high-resource ones.") }}
   </div>
   <ul class="proj">{{ range (where site.RegularPages "Section" "project").ByDate.Reverse }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Params.summary }}</p></li>{{ end }}</ul>
+  {{ with $a.domains }}<h3 class="sub">Domains</h3><ul class="domains">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
   <h3 class="sub">Topics</h3><p class="topics">{{ delimit $a.interests ", " }}</p>
   <p class="more"><a href="/research/">Research overview</a><a href="/project/">All projects</a></p>
 </div></section>
