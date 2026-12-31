@@ -18,4 +18,5 @@ Grateful to my co-authors — **Pureheart Ogheneogaga Irikefe, Adaku Uchendu, Um
 
 Resources:
 - [Publication page](/publication/conference-paper-dual-curse-multilingual/)
+- [Published paper (PMLR 306)](https://proceedings.mlr.press/v306/lucas26a.html)
 - [ICML 2026 Poster Page](https://icml.cc/virtual/2026/poster/67071)

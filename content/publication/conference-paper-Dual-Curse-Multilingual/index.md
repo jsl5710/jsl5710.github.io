@@ -31,7 +31,7 @@ tags: [Multilingual NLP, AI Safety, Position Paper, Low-Resource Languages, Soci
 # Display this page in the Featured widget?
 featured: true
 
-url_pdf: ''
+url_pdf: 'https://proceedings.mlr.press/v306/lucas26a.html'
 url_code: ''
 url_dataset: ''
 url_poster: ''
@@ -63,4 +63,5 @@ Key contributions:
 - **Call to action**: Treat multilingual safety as a first-class design constraint, not a downstream patch applied through RLHF or filtering.
 
 Resources:
+- [Published paper (PMLR 306)](https://proceedings.mlr.press/v306/lucas26a.html)
 - [ICML 2026 Poster Page](https://icml.cc/virtual/2026/poster/67071)
