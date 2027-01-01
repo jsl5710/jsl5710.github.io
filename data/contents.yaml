@@ -1,4 +1,4 @@
-# The contents page: home page index and footer. `section` counts that section's pages.
+# The contents page: home page index and footer. `section` counts that section's pages, `list` the entries of a data file.
 - group: The work
   items:
     - {name: Publications, url: /publication/, section: publication}
@@ -12,6 +12,7 @@
     - {name: Research statement, url: /research/research-statement/}
     - {name: Teaching statement, url: /research/teaching-statement/}
     - {name: Mentorship statement, url: /research/mentorship-statement/}
+    - {name: Resources, url: /resources/, list: books}
 - group: The person
   items:
     - {name: Experience, url: "/#experience", data: experience}

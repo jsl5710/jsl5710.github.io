@@ -7,6 +7,7 @@
         {{ $n := .note | default "" }}
         {{ with .section }}{{ $n = len (where site.RegularPages "Section" .) }}{{ end }}
         {{ with .data }}{{ $n = len (index $a .) }}{{ end }}
+        {{ with .list }}{{ $n = len (index site.Data .) }}{{ end }}
         {{ with .album }}{{ $n = len (resources.Match (printf "media/albums/%s/*.*" .)) }}{{ end }}
         <li><a href="{{ .url | relURL }}"><span>{{ .name }}</span><i></i><b>{{ $n }}</b></a></li>
       {{ end }}

@@ -72,6 +72,10 @@ main:
     url: '/gallery/'
     parent: activities
     weight: 4
+  - name: Resources
+    url: '/resources/'
+    parent: activities
+    weight: 5
 
   - name: Contact
     url: '/#contact'

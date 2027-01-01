@@ -1,0 +1,11 @@
+{{/* Resources page. The books come from data/books.yaml. */}}
+{{- define "main" -}}
+{{ $books := site.Data.books }}{{ $n := len $books }}
+{{ partial "ms/head.html" (dict "title" .Title "rail" "Contents" "railurl" "/#contents" "meta" (printf "%d %s" $n (cond (eq $n 1) "book" "books")) "summary" .Params.summary) }}
+{{ with .Content }}<section><h2></h2><div class="prose">{{ . }}</div></section>{{ end }}
+<section id="books"><h2>Books</h2><div><ul class="rows">
+  {{ range $books }}
+  <li><time>{{ .year }}</time><div><a href="{{ .url }}">{{ .title }}{{ with .subtitle }}: {{ . }}{{ end }}</a><small>{{ .authors }}{{ with .publisher }}. {{ . }}{{ end }}</small>{{ with .about }}<p>{{ . | markdownify }}</p>{{ end }}{{ with .links }}<ul class="acts">{{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>{{ end }}</div></li>
+  {{ end }}
+</ul></div></section>
+{{- end -}}
