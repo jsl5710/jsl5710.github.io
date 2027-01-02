@@ -90,3 +90,6 @@ section,.ph1,footer .toc{display:grid;grid-template-columns:150px minmax(0,1fr);
 .rows>li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px}.rows time{padding-top:5px}#experience .rows>li{grid-template-columns:190px minmax(0,1fr)}}
 @media(min-width:1040px){.cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}.pf{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px}.pf figure{margin-top:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Resources page: a book's cover beside its entry */
+.books>li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:20px 0}.cover img{display:block;width:100%;height:auto;outline:1px solid var(--line)}
+@media(min-width:760px){.books>li{grid-template-columns:140px minmax(0,1fr);gap:28px;padding:28px 0}}

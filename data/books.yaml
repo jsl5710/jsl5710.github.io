@@ -1,11 +1,14 @@
 # Books on the Resources page (/resources/), shown in this order.
 # To add a book, copy one entry and change it. `title`, `authors` and `url` are
-# needed. `subtitle`, `publisher`, `year`, `about` and `links` can be left out.
+# needed. `subtitle`, `publisher`, `year`, `cover`, `about` and `links` can be
+# left out. `cover` is a file name in assets/media/books/. The lab site keeps its
+# own copy of this list, in src/data/books.json of the sealresearch repository.
 
 - title: Understanding Deep Learning
   authors: Simon J. D. Prince
   publisher: The MIT Press
   year: 2023
+  cover: understanding-deep-learning.jpg
   url: https://udlbook.github.io/udlbook/
   about: A textbook on deep learning, from supervised learning and shallow networks to transformers, diffusion models and reinforcement learning, with a closing chapter on ethics. It assumes a basic background in applied mathematics.
   links:
@@ -17,6 +20,7 @@
   authors: Solon Barocas, Moritz Hardt and Arvind Narayanan
   publisher: The MIT Press
   year: 2023
+  cover: fairness-and-machine-learning.jpg
   url: https://fairmlbook.org/
   about: A textbook on when automated decisions are legitimate, how fairness is defined and tested, and where those definitions fall short. It also covers causality, United States anti-discrimination law and datasets.
   links:
@@ -27,6 +31,7 @@
   authors: Catherine D'Ignazio and Lauren F. Klein
   publisher: The MIT Press
   year: 2020
+  cover: data-feminism.jpg
   url: https://data-feminism.mitpress.mit.edu/
   about: A book on data science and data ethics informed by intersectional feminism. Its seven principles begin with examining and challenging power, and end with making the labor behind data visible.
   links:

@@ -1,11 +1,12 @@
-{{/* Resources page. The books come from data/books.yaml. */}}
+{{/* Resources page. The books come from data/books.yaml, their covers from assets/media/books. */}}
 {{- define "main" -}}
 {{ $books := site.Data.books }}{{ $n := len $books }}
 {{ partial "ms/head.html" (dict "title" .Title "rail" "Contents" "railurl" "/#contents" "meta" (printf "%d %s" $n (cond (eq $n 1) "book" "books")) "summary" .Params.summary) }}
 {{ with .Content }}<section><h2></h2><div class="prose">{{ . }}</div></section>{{ end }}
-<section id="books"><h2>Books</h2><div><ul class="rows">
-  {{ range $books }}
-  <li><time>{{ .year }}</time><div><a href="{{ .url }}">{{ .title }}{{ with .subtitle }}: {{ . }}{{ end }}</a><small>{{ .authors }}{{ with .publisher }}. {{ . }}{{ end }}</small>{{ with .about }}<p>{{ . | markdownify }}</p>{{ end }}{{ with .links }}<ul class="acts">{{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>{{ end }}</div></li>
+<section id="books"><h2>Books</h2><div><ul class="rows books">
+  {{ range $b := $books }}
+  {{ $img := false }}{{ with .cover }}{{ $img = resources.Get (printf "media/books/%s" .) }}{{ end }}
+  <li><div class="cover">{{ with $img }}<a href="{{ $b.url }}" tabindex="-1" aria-hidden="true"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Cover of {{ $b.title }}" loading="lazy"></a>{{ end }}</div><div><a href="{{ .url }}">{{ .title }}{{ with .subtitle }}: {{ . }}{{ end }}</a><small>{{ .authors }}{{ with .publisher }}. {{ . }}{{ end }}{{ with .year }}, {{ . }}{{ end }}</small>{{ with .about }}<p>{{ . | markdownify }}</p>{{ end }}{{ with .links }}<ul class="acts">{{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>{{ end }}</div></li>
   {{ end }}
 </ul></div></section>
 {{- end -}}
